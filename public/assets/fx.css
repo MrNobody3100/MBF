@@ -95,3 +95,27 @@
 .fp .im{border-radius:999px 999px 18px 18px}
 .fp .im:after{content:"";position:absolute;inset:6px;border-radius:999px 999px 13px 13px;border:1px solid color-mix(in srgb,var(--gd) 45%,transparent);pointer-events:none;z-index:3;transition:inset .6s cubic-bezier(.2,.8,.2,1),border-color .6s}
 .fp:hover .im:after{inset:10px;border-color:var(--gd)}
+/* ——— Accueil : nouveau hero. Le texte a son propre espace, les photos sont dans une grande arche dorée ——— */
+.vh.hx{display:grid;gap:26px;min-height:0;overflow:visible;align-items:center;padding-top:18px;padding-bottom:34px}
+.hx .hm{order:-1;position:relative;display:grid;justify-items:center}
+.hx .harch{position:relative;width:100%;max-width:440px;height:min(54svh,520px);border-radius:999px 999px 26px 26px;overflow:hidden;background:var(--s2);box-shadow:0 40px 80px -34px rgba(0,0,0,.8);isolation:isolate}
+.hx .harch:after{content:"";position:absolute;inset:8px;border-radius:999px 999px 20px 20px;border:1px solid color-mix(in srgb,var(--gd) 55%,transparent);pointer-events:none;z-index:3}
+.hx .harch:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(105deg,transparent 38%,rgba(255,236,190,.22) 48%,rgba(255,255,255,.32) 50%,rgba(255,236,190,.22) 52%,transparent 62%) no-repeat;background-size:260% 100%;background-position:150% 0;animation:sheen 9s cubic-bezier(.4,0,.2,1) 2s infinite}
+.hx .vv,.hx .hs{transform:translateY(calc(var(--py,0px)*.25)) scale(1.06)}
+.hx .vo{background:linear-gradient(180deg,transparent 62%,rgba(8,6,5,.38))}
+.hx .hm:before{content:"";position:absolute;top:22px;left:50%;width:min(100%,440px);height:min(54svh,520px);transform:translateX(calc(-50% + 16px));border-radius:999px 999px 26px 26px;border:1px solid color-mix(in srgb,var(--gd) 28%,transparent);pointer-events:none}
+.hdots{display:flex;gap:6px;justify-content:center;margin-top:14px;min-height:6px}
+.hdots i{width:6px;height:6px;border-radius:3px;background:var(--ln);transition:width .5s cubic-bezier(.2,.8,.2,1),background .5s}
+.hdots i.on{width:22px;background:var(--gd)}
+.hx .vc{padding:0;text-align:center}
+.hx .vc h1{color:var(--tx);font-size:clamp(34px,9.5vw,76px);line-height:1.05;margin:10px auto 14px;max-width:640px}
+.hx .vc .lead{color:var(--tx2);margin:0 auto;max-width:440px;font-size:15px}
+.hx .hb{justify-content:center;margin-top:22px}
+.hx .hb .btn{padding:15px 26px}
+@media(min-width:900px){
+ .vh.hx{grid-template-columns:1.08fr .92fr;gap:56px;min-height:calc(100vh - 150px);padding-top:30px;padding-bottom:56px}
+ .hx .hm{order:0}
+ .hx .harch,.hx .hm:before{height:min(72vh,640px);max-width:460px}
+ .hx .vc{text-align:left}.hx .vc h1{margin:14px 0 18px}.hx .vc .lead{margin:0;font-size:16px}.hx .hb{justify-content:flex-start;margin-top:30px}
+}
+@media(prefers-reduced-motion:reduce){.hx .harch:before{animation:none}}
