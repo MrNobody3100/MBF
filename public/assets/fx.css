@@ -1,0 +1,97 @@
+/* Effets du site : cartes vitrine, lumière sur les flacons, morphing photo, barre d'ajout, sillage dans le temps, profil du parfum */
+[data-t=day] .card .im,[data-t=day] .ew,[data-t=day] .gal .arch{background:radial-gradient(circle at 50% 35%,#7a2436,#3a0a15)}
+
+/* Nouvelles cartes « vitrine » : fenêtre en arche, cadre doré, colonnes décalées */
+.grid.eg{gap:34px 14px;padding-bottom:20px;align-items:stretch}
+.grid.eg{grid-template-columns:repeat(2,minmax(0,1fr))}.ec{min-width:0;display:flex;flex-direction:column;position:relative;cursor:pointer;outline-offset:4px;-webkit-tap-highlight-color:transparent}
+.ew{position:relative;aspect-ratio:3/4.1;border-radius:999px 999px 18px 18px;overflow:hidden;background:radial-gradient(circle at 50% 35%,var(--s2),var(--bg));box-shadow:0 26px 50px -24px rgba(0,0,0,.75);transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.ew img{width:100%;height:100%;object-fit:cover;transition:scale 1s cubic-bezier(.2,.8,.2,1)}
+.ew:after{content:"";position:absolute;inset:6px;border-radius:999px 999px 13px 13px;border:1px solid color-mix(in srgb,var(--gd) 45%,transparent);pointer-events:none;z-index:3;transition:inset .6s cubic-bezier(.2,.8,.2,1),border-color .6s}
+.ew .no{position:absolute;top:5.5%;left:0;right:0;text-align:center;z-index:3;font:italic 400 13px var(--pf);color:#f3e2b8;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.ew .sh2{position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(8,6,5,.55));z-index:1;pointer-events:none}
+.etag{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);z-index:4;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--gd);color:#1a1209;box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
+.et{position:relative;flex:1;display:flex;flex-direction:column;text-align:center;padding:20px 2px 0}
+.et .k{display:block;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.et h3{font:400 16px/21px var(--pf);margin:5px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:42px}
+.ep{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px}
+.ep span{font-size:12.5px;font-weight:500;white-space:nowrap}.ep small{color:var(--tx2);font-size:10px;font-weight:400}
+.ep button{width:28px;height:28px;border-radius:50%;border:1px solid var(--gd);color:var(--gd);display:grid;place-items:center;flex:none;transition:background .3s,color .3s}
+.ep button svg{width:14px;height:14px}.ep button:active{background:var(--gd);color:#1a1209}
+.ec .go{display:none}
+@media(min-width:768px){
+ .grid.eg{gap:46px 26px;padding-bottom:30px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .et h3{font-size:19px;line-height:25px;min-height:50px}.ew .no{font-size:15px}.ep span{font-size:14px}.ep button{width:32px;height:32px}
+}
+@media(min-width:1100px){.grid.eg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(hover:hover){
+ .ec:hover .ew{transform:translateY(-8px);box-shadow:0 40px 70px -26px rgba(0,0,0,.85)}
+ .ec:hover .ew img{scale:1.07}.ec:hover .ew:after{inset:10px;border-color:var(--gd)}
+ .ec .go{display:block;position:absolute;left:0;right:0;bottom:14px;z-index:4;text-align:center;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#f3e2b8;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+ .ec:hover .go{opacity:1;transform:none}
+ .ep button:hover{background:var(--gd);color:#1a1209}
+}
+
+/* Profil du parfum : jauges */
+.pf2{margin-top:30px;padding:20px;border:1px solid var(--ln);border-radius:20px;background:color-mix(in srgb,var(--s1) 70%,transparent)}
+.pf2 h3{font-size:20px;margin-bottom:16px}
+.gr{display:grid;gap:18px}
+@media(min-width:420px){.gr{grid-template-columns:1fr 1fr}}
+.gg .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.gg .hd b{font:italic 400 15px var(--pf)}
+.seg{display:flex;gap:4px}.seg i{flex:1;height:6px;border-radius:3px;background:var(--ln);position:relative;overflow:hidden}
+.seg i:after{content:"";position:absolute;inset:0;background:var(--gd);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.seg i:after{transition-delay:inherit}.pf2.in .seg i.f:after{transform:none}
+.gg small{display:block;color:var(--tx2);font-size:11px;margin-top:6px}
+.sea{display:flex;gap:6px;flex-wrap:wrap}
+.sea span{display:flex;align-items:center;gap:5px;font-size:11px;padding:6px 10px;border-radius:99px;border:1px solid var(--ln);color:var(--tx2);transition:background .5s,color .5s,border-color .5s}
+.sea svg{width:13px;height:13px}
+.pf2.in .sea span.f{background:color-mix(in srgb,var(--gd) 16%,transparent);border-color:var(--gd);color:var(--tx)}
+.dn{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#e9c77b,#8a6a9b 55%,#1d2140);margin:14px 0 6px}
+.dn i{position:absolute;top:50%;left:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--tx);box-shadow:0 0 0 4px color-mix(in srgb,var(--gd) 35%,transparent),0 4px 10px rgba(0,0,0,.5);transition:left 1.1s cubic-bezier(.2,.8,.2,1)}
+.dnl{display:flex;justify-content:space-between;font-size:11px;color:var(--tx2)}
+.gw{grid-column:1/-1}
+
+/* ① Lumière sur les flacons : reflet qui passe, flottement, lumière qui suit la souris / l'inclinaison du téléphone */
+.card .im img,.ew img{animation:flo 7s ease-in-out infinite;animation-delay:calc(var(--i,0)*-1.3s)}
+@keyframes flo{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.card .im:before,.ew:before,.gal .arch:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;
+ background:linear-gradient(105deg,transparent 38%,rgba(255,236,190,.32) 48%,rgba(255,255,255,.45) 50%,rgba(255,236,190,.32) 52%,transparent 62%) no-repeat;background-size:260% 100%;background-position:150% 0;
+ animation:sheen 7s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(1s + var(--i,0)*.9s)}
+@keyframes sheen{0%{background-position:150% 0}22%,100%{background-position:-60% 0}}
+.card .im:after{opacity:.55;background:radial-gradient(circle at calc(50% + var(--gx,0)*35%) calc(35% + var(--gy,0)*30%),rgba(255,240,205,.22),transparent 55%)}
+.gal .arch:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at calc(50% + var(--gx,0)*40%) calc(32% + var(--gy,0)*30%),rgba(255,240,205,.26),transparent 50%)}
+.gal .arch img{transform:perspective(900px) rotateY(calc(var(--gx,0)*5deg)) rotateX(calc(var(--gy,0)*-4deg)) scale(1.06);transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:flo 7s ease-in-out infinite}
+
+/* ② Morphing de la photo */
+.sheet.morph{transition:none!important}.sheet.morph .gal .arch{animation:none!important}
+.mclone{position:fixed;z-index:60;overflow:hidden;pointer-events:none;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.mclone img{width:100%;height:100%;object-fit:cover}
+
+/* ③ Barre d'ajout collante */
+.sheet{--sp:20px;--sb:calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:768px){.sheet.md{--sp:34px;--sb:34px}}
+.sbar{position:sticky;bottom:calc(-1*var(--sb));z-index:5;display:flex;gap:12px;align-items:center;justify-content:space-between;margin:22px calc(-1*var(--sp)) calc(-1*var(--sb));padding:12px var(--sp) calc(12px + env(safe-area-inset-bottom));
+ background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--ln);
+ transform:translateY(110%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;pointer-events:none}
+.sbar.on{transform:none;opacity:1;pointer-events:auto}
+.sbar>div{min-width:0}.sbar small{display:block;font-size:11px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sbar b{font:400 19px var(--pf)}
+.sbar .btn{width:auto;flex:none;padding:12px 22px}
+
+/* ④ Le sillage dans le temps */
+.stl{margin-top:30px}.stl h3{font-size:20px;margin-bottom:4px}.stl>p{color:var(--tx2);font-size:13px;margin-bottom:18px}
+.tl{position:relative;padding-left:34px}
+.tl:before,.tlf{content:"";position:absolute;left:9px;top:8px;width:2px;bottom:8px;background:var(--ln);border-radius:2px}
+.tlf{bottom:auto;height:0;background:linear-gradient(var(--gd),color-mix(in srgb,var(--gd) 60%,#fff));transition:height 1s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px color-mix(in srgb,var(--gd) 60%,transparent)}
+.ts{position:relative;padding-bottom:26px;opacity:.35;transform:translateX(8px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.ts:last-child{padding-bottom:0}
+.ts .td{position:absolute;left:-31px;top:4px;width:16px;height:16px;border-radius:50%;border:2px solid var(--ln);background:var(--bg);transition:border-color .5s,background .5s,box-shadow .5s}
+.ts.on{opacity:1;transform:none}.ts.on .td{border-color:var(--gd);background:var(--gd);box-shadow:0 0 0 6px color-mix(in srgb,var(--gd) 18%,transparent)}
+.ts small{display:block;color:var(--tx2);font-size:12px;margin:2px 0 10px}
+.nc{display:flex;flex-wrap:wrap;gap:6px}
+.nc span{font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--ln);opacity:0;transform:translateY(8px) scale(.96);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s}
+.ts.on .nc span{opacity:1;transform:none;border-color:color-mix(in srgb,var(--gd) 45%,var(--ln))}
+
+@media(prefers-reduced-motion:reduce){.ew img,.ew:before,.card .im img,.card .im:before,.gal .arch:before,.gal .arch img{animation:none}.ts,.nc span,.tlf{transition:none}}
+/* Accueil : les cartes « Nos créations » reprennent l'arche et le cadre doré du catalogue */
+.fp .im{border-radius:999px 999px 18px 18px}
+.fp .im:after{content:"";position:absolute;inset:6px;border-radius:999px 999px 13px 13px;border:1px solid color-mix(in srgb,var(--gd) 45%,transparent);pointer-events:none;z-index:3;transition:inset .6s cubic-bezier(.2,.8,.2,1),border-color .6s}
+.fp:hover .im:after{inset:10px;border-color:var(--gd)}
